@@ -96,3 +96,19 @@ host-suffix, ifastsecurities.com, direct
 第三方共享域名（例如 `ytimg.com`、`zimperium.com`）继续按现有策略处理，必要时根据手机日志中的完整主机名评估。远程资源自动更新会下载本仓库已发布的规则，不会自动发现 App 的新依赖。
 
 FSMOne 域名来源：[官方 2025 年基金报告](https://secure.fundsupermart.com/fsm/annual-report/2025/Fundsupermart_Recommended_Funds_Report_2025.pdf)。其他新增金融平台域名来源为上述 iFAST 集团业务页面。
+
+## 广告拦截
+
+规则文件：[home-dns-adblock.list](rule/QuantumultX/Adblock/home-dns-adblock.list)
+
+该规则来自 [abclq/home-dns-adblock](https://github.com/abclq/home-dns-adblock)，包含项目精确规则和当前上游社区域名规则，使用 Quantumult X 的 `host-suffix` 语法并以 `reject` 拦截。
+
+### 远程订阅
+
+在 Quantumult X 配置的 `[filter_remote]` 区段添加：
+
+```ini
+https://raw.githubusercontent.com/qimingstar/QuantumultX/main/rule/QuantumultX/Adblock/home-dns-adblock.list, tag=home-dns-adblock, force-policy=reject, update-interval=86400, enabled=true
+```
+
+规则数量会随上游列表更新而变化。需要立即获取最新内容时，在 Quantumult X 中手动更新远程资源。
